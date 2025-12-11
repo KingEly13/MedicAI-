@@ -1,0 +1,114 @@
+version: "3.9"
+
+services:
+
+  auth-svc:
+    build: ./auth-svc
+    container_name: medai_final-auth-svc
+    ports:
+      - "8001:8001"
+    env_file:
+      - ./auth-svc/.env
+    environment:
+      - DOCKER_ENV=1
+    networks:
+      - medai_network
+
+  patient-svc:
+    build: ./patient-svc
+    container_name: medai_final-patient-svc
+    ports:
+      - "8003:8003"
+    env_file:
+      - ./patient-svc/.env
+    environment:
+      - DOCKER_ENV=1
+    networks:
+      - medai_network
+
+  doctor-svc:
+    build: ./doctor-svc
+    container_name: medai_final-doctor-svc
+    ports:
+      - "8002:8002"
+    env_file:
+      - ./doctor-svc/.env
+    environment:
+      - DOCKER_ENV=1
+    networks:
+      - medai_network
+
+  chat-svc:
+    build: ./chat-svc
+    container_name: medai_final-chat-svc
+    ports:
+      - "8004:8004"
+    env_file:
+      - ./chat-svc/.env
+    environment:
+      - DOCKER_ENV=1
+    networks:
+      - medai_network
+
+  teleconsult-svc:
+    build: ./teleconsult-svc
+    container_name: medai_final-teleconsult-svc
+    ports:
+      - "8005:8005"
+    env_file:
+      - ./teleconsult-svc/.env
+    environment:
+      - DOCKER_ENV=1
+    networks:
+      - medai_network
+
+  ingest-svc:
+    build: ./ingest-svc
+    container_name: medai_final-ingest-svc
+    env_file:
+      - ./ingest-svc/.env
+    environment:
+      - DOCKER_ENV=1
+    ports:
+      - "6776:6776"
+    networks:
+      - medai_network
+
+  rag-svc:
+    build: ./rag-svc
+    container_name: medai_final-rag-svc
+    env_file:
+      - ./rag-svc/app/.env
+    environment:
+      - DOCKER_ENV=1
+
+    # le RAG dépend de INGEST
+    depends_on:
+      - ingest-svc
+
+    ports:
+      - "1551:1551"
+
+    # volumes optionnels pour recharger en dev
+    volumes:
+    - ./rag-svc/data:/app/data
+    - ./rag-svc/storage:/app/storage
+
+
+    networks:
+      - medai_network
+
+  gateway:
+    build: ./gateway
+    container_name: medai_final-gateway
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./gateway/.env
+    environment:
+      - DOCKER_ENV=1
+    networks:
+      - medai_network
+
+networks:
+  medai_network:

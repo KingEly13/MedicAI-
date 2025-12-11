@@ -1,0 +1,108 @@
+# ------------------------
+# Python
+# ------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyi
+*.pyc
+*.pym
+*.pyt
+*.pytc
+*.pytb
+
+# ------------------------
+# Environnements virtuels
+# ------------------------
+# Ton environnement est dans .EnvD
+.EnvD/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# ------------------------
+# IDEs et éditeurs
+# ------------------------
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*.bak
+
+# ------------------------
+# MacOS / Linux
+# ------------------------
+.DS_Store
+*.swp
+*~
+Thumbs.db
+desktop.ini
+
+# ------------------------
+# Logs et fichiers temporaires
+# ------------------------
+*.log
+*.tmp
+*.temp
+*.cache/
+*.pytest_cache/
+*.coverage
+htmlcov/
+.tox/
+nose2-junit.xml
+coverage.xml
+pip-log.txt
+
+# ------------------------
+# Distribution / Build
+# ------------------------
+build/
+dist/
+*.egg-info/
+.eggs/
+*.wheel
+*.egg
+*.manifest
+*.spec
+*.whl
+
+# ------------------------
+# FastAPI / Uvicorn / ASGI
+# ------------------------
+instance/
+*.db
+*.sqlite3
+*.sqlite
+
+# ------------------------
+# Data / Secrets
+# ------------------------
+.env
+.env.*
+secrets.json
+credentials.json
+config.yaml
+
+# ------------------------
+# Jupyter / IPython
+# ------------------------
+.ipynb_checkpoints/
+
+# ------------------------
+# Packages installés
+# ------------------------
+# Pour ne pas versionner tous les packages installés
+doctor-svc/.EnvD/Lib/
+doctor-svc/.EnvD/Scripts/
+
+# ------------------------
+# Autres
+# ------------------------
+*.bak
+*.orig
+*.rej
